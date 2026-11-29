@@ -1,0 +1,14 @@
+# Store submission guides & internal commercial/portfolio docs
+STORE_LISTING_FORMS.md
+STORE_UPLOAD.md
+docs/
+
+# Packaged extension archives & keys
+*.zip
+*.crx
+*.pem
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

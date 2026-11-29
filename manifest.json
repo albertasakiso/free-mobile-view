@@ -1,0 +1,68 @@
+{
+   "action": {
+      "default_icon": {
+         "32": "icons/32.png",
+         "48": "icons/48.png"
+      },
+      "default_title": "__MSG_context_menu_activate__"
+   },
+   "author": "SectorFusion Enterprise (sectorfusionenterprise.com)",
+   "homepage_url": "https://sectorfusionenterprise.com",
+   "background": {
+      "service_worker": "js/background.js"
+   },
+   "commands": {
+      "start-stop-video-capture": {
+         "description": "__MSG_menu_screencast__"
+      },
+      "take-screenshot-1": {
+         "description": "__MSG_screenshot_menu_1__"
+      },
+      "take-screenshot-2": {
+         "description": "__MSG_screenshot_menu_2__"
+      },
+      "take-screenshot-3": {
+         "description": "__MSG_screenshot_menu_3__"
+      },
+      "take-screenshot-4": {
+         "description": "__MSG_screenshot_menu_4__"
+      },
+      "toggle-real-simulation": {
+         "description": "__MSG_shortcut_real_simulation__"
+      }
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "js": [ "js/frame-element-spoofer.js" ],
+      "matches": [ "\u003Call_urls>" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "all_frames": true,
+      "js": [ "js/appetize.js" ],
+      "matches": [ "https://appetize.io/embed/*" ],
+      "run_at": "document_start"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' blob: data: https://photon.komoot.io https://versionhistory.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob: data:"
+   },
+   "default_locale": "en",
+   "description": "__MSG_extDescription__",
+   "externally_connectable": {
+      "matches": [ "https://sectorfusionenterprise.com/*", "https://www.sectorfusionenterprise.com/*" ]
+   },
+   "host_permissions": [ "\u003Call_urls>", "*://*/*" ],
+   "icons": {
+      "128": "icons/128.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+   },
+   "manifest_version": 3,
+   "name": "__MSG_extName__",
+   "permissions": [ "webRequest", "scripting", "tabs", "activeTab", "declarativeNetRequest", "webNavigation", "storage", "contextMenus", "tabCapture", "offscreen", "commands" ],
+   "version": "4.22.1",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "spoofer.js", "assets/**/*", "fonts/icomoon.ttf", "css/**/*", "icons/**/*", "workers/*.js", "pages/onboarding/*", "pages/goodbye/*", "pages/permission/micro.html", "pages/permission/camera.html", "pages/permission/requestMicroPermission.ts", "pages/permission/requestCameraPermission.ts" ]
+   } ]
+}
